@@ -3,16 +3,21 @@
 
 set -e
 
-# 配置
-# 建议从环境变量或 .env 文件读取，不要在此硬编码
+# 自动加载环境变量 (如果本地存在 .env)
+[ -f "../../.env" ] && export $(grep -v '^#' ../../.env | xargs)
+[ -f "../../../.env" ] && export $(grep -v '^#' ../../../.env | xargs)
+[ -f "/home/melo/.openclaw/.env" ] && export $(grep -v '^#' /home/melo/.openclaw/.env | xargs)
+
+# 配置 - 优先使用环境变量
 WECHAT_APPID="${WECHAT_APPID:-YOUR_WECHAT_APPID}"
 WECHAT_SECRET="${WECHAT_SECRET:-YOUR_WECHAT_APP_SECRET}"
-OPENAI_KEY="${OPENAI_KEY:-YOUR_OPENAI_API_KEY}"
+OPENAI_KEY="${OPENAI_KEY:-YOUR_OPENAI_KEY}"
 WORK_DIR="/tmp/wechat_article_$(date +%s)"
 mkdir -p "$WORK_DIR"
 
 echo "🚀 开始创作文章..."
 echo "📁 工作目录: $WORK_DIR"
+echo "🔑 使用 AppID: ${WECHAT_APPID:0:6}******"
 
 # 1. 生成封面图
 echo "🎨 正在生成封面图..."

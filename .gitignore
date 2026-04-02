@@ -1,0 +1,6 @@
+.env
+*.log
+logs/
+/tmp/
+.DS_Store
+Thumbs.db
